@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+//-----AQUI-----
+import 'profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -89,8 +91,55 @@ class _MainScreenState extends State<MainScreen> {
               ),
             ),
 
-            SizedBox(height: 200),
-            
+            //-----AQUI-----
+            SizedBox(
+              height: 150,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 25),
+                children: [
+                  Container(
+                    width: 135,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.handyman,
+                      size: 65,
+                      color: Colors.black54,
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+                  Container(
+                    width: 135,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.checkroom,
+                      size: 65,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(width: 15),
+                  Container(
+                    width: 135,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEDE7F6),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.interests,
+                      size: 65,
+                      color: Colors.black26,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 25, vertical: 25),
               child: Row(
@@ -104,6 +153,88 @@ class _MainScreenState extends State<MainScreen> {
                       color: Colors.white,
                       fontWeight: FontWeight.w500,
                     ),
+                  ),
+                ],
+              ),
+            ),
+
+            //-----AQUI-----
+            SizedBox(
+              height: 155,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 25),
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEDE7F6),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: const Icon(
+                          Icons.dashboard_customize,
+                          size: 45,
+                          color: Colors.black38,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "Crear Espacio",
+                        style: TextStyle(color: Colors.white, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 15),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEDE7F6),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: const Icon(
+                          Icons.weekend,
+                          size: 45,
+                          color: Colors.black38,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "Sala",
+                        style: TextStyle(color: Colors.white, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 15),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 100,
+                        height: 100,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEDE7F6),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: const Icon(
+                          Icons.interests,
+                          size: 45,
+                          color: Colors.black26,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        "Cuarto 1er\nPiso",
+                        style: TextStyle(color: Colors.white, fontSize: 14),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -207,7 +338,13 @@ class _MainScreenState extends State<MainScreen> {
         padding: const EdgeInsets.only(left: 16.0),
         child: IconButton(
           padding: EdgeInsets.zero,
-          onPressed: () {},
+          //-----AQUI-----
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const ProfileScreen()),
+            );
+          },
           icon: const Icon(
             Icons.account_circle_outlined,
             size: 32,
